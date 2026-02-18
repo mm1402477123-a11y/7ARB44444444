@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+        <head>
+            <meta charset="UTF-8">
+            <meta name="viewport" content="width=device-width, initial-scale=1.0">
+            <title>7ARB</title>
+        <style>
+            body{
+                margin: 0;
+                padding: 0;
+                background:url("https://cdn.discordapp.com/attachments/1407473093546606756/1473493089841582152/GVHlkh-W0AE_qIb.jpg?ex=699668e0&is=69951760&hm=cb69076e316f711156520e08de32bf7450f05e2b279a3cfdf52ba30dd3d6b4b7&");
+                background-size: cover;
+                font-family: Arial, Helvetica, sans-serif;
+                color: rgb(0, 0, 0);
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                height: 100vh;
+                flex-direction: column;
+                text-align: center;
+            }
+          .image-container img {
+            width: 750px;
+            height: auto;
+            border: 2px solid rgb(0, 0, 0);
+            border-radius: 1px;
+            box-shadow: 0 4px 8px rgba(98, 0, 255, 0.2);       
+          }
+
+          .info {
+
+            margin-top: 20px;
+            font-size: 1.5em;
+            color: rgb(119, 0, 255);
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+            letter-spacing: 4.5px;
+            white-space: pre-wrap;
+          }
+          
+          .text {
+            margin-top: 20px;
+            font-size: 1.5em;
+            color: rgb(119, 0, 255);
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+            letter-spacing: 4.5px;
+
+          }
+        </style>
+        </head>
+            <body>
+                <div class="image-container">
+                    <img src="https://cdn.discordapp.com/attachments/1407473093546606756/1473493089841582152/GVHlkh-W0AE_qIb.jpg?ex=699668e0&is=69951760&hm=cb69076e316f711156520e08de32bf7450f05e2b279a3cfdf52ba30dd3d6b4b7&" alt="7ARB">
+                </div>
+                <audio autoplay loop>
+                    <source src="aa.mp3" type="audio/mpeg">
+                    your browser does not support the audio element
+                </audio>
+                <div class="text">حرب عدا من هون</div>
+                <div class="info" id="ip-info">
+                    <strong>IP: <span id="ip"></span></strong><br>
+                    <span><strong>city : </strong><span id="city"></span></span><br>
+                    <span><strong>Region : </strong><span id="region"></span></span><br>
+                    <span><strong>Country : </strong><span id="country"></span></span><br>
+                    <span><strong>Location : </strong><span id="loc"></span></span><br>
+                    <span><strong>Organization : </strong><span id="org"></span></span><br>
+                    <span><strong>Timezone : </strong><span id="timezone"></span></span><br>
+                </div>
+                <div class="text">GG : 7arb : Discord :https://discord.gg/YJ6PCsUe</div>
+
+                <script>
+                    fetch("https://ipinfo.io/json")
+                    .then((response) => {
+                        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+                        return response.json();
+                    })
+                    .then((data) => {
+                        const setText = (id, value) => {
+                            const el = document.getElementById(id);
+                            if (el) el.textContent = value ?? "";
+                        };
+
+                        setText("ip", data.ip);
+                        setText("city", data.city);
+                        setText("region", data.region);
+                        setText("country", data.country);
+                        setText("loc", data.loc);
+                        setText("org", data.org);
+                        setText("timezone", data.timezone);
+                    })
+                    .catch(() => {
+                        const infoDiv = document.getElementById("ip-info");
+                        if (infoDiv) infoDiv.style.display = "none";
+                    });
+                </script>
+                    </body>
+                    </html>
+                    
